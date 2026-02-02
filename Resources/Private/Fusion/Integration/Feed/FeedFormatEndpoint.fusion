@@ -2,9 +2,9 @@ feed = Neos.Fusion:Case {
 
     documentType {
         condition = Neos.Fusion:CanRender {
-            type = ${q(documentNode).property('_nodeType.name') + '.Feed'}
+            type = ${documentNode.nodeTypeName.value + '.Feed'}
         }
-        type = ${q(documentNode).property('_nodeType.name') + '.Feed'}
+        type = ${documentNode.nodeTypeName.value + '.Feed'}
     }
 
     default {
@@ -17,7 +17,5 @@ feed = Neos.Fusion:Case {
 
             message = ${'No feed prototype defined for this document type.'}
         }
-
-
     }
 }
